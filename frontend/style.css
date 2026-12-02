@@ -69,6 +69,7 @@ body {
     from { background-position: 0 0; }
     to   { background-position: -300px 300px; }
 }
+
 /* --- Typography & Layout --- */
 .container {
     max-width: 1000px;
@@ -142,6 +143,60 @@ html {
     color: var(--accent-color);
 }
 
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+}
+
+.nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: #f8fafc;
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* Morph hamburger into an X when open */
+.nav-toggle.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+.nav-toggle.open span:nth-child(2) {
+    opacity: 0;
+}
+.nav-toggle.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 767px) {
+    .nav-toggle {
+        display: flex;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--glass-border);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 0.25rem 0;
+        font-size: 1rem;
+    }
+}
+
 /* --- Hero Section --- */
 .hero {
     text-align: center;
@@ -163,6 +218,22 @@ html {
     margin-bottom: 1.5rem;
 }
 
+.role-phrase {
+    white-space: nowrap;
+}
+
+.rotating-role {
+    display: inline-block;
+    width: 8.5ch;
+    text-align: center;
+    color: var(--accent-color);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.rotating-role.fade-out {
+    opacity: 0;
+    transform: translateY(-4px);
+}
 .tagline {
     max-width: 600px;
     margin: 0 auto 2rem;

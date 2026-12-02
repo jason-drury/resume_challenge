@@ -22,7 +22,12 @@
     <nav class="navbar">
         <div class="nav-container">
             <a href="#" class="nav-brand">Dr. Jason Drury</a>
-            <div class="nav-links">
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="nav-links" id="nav-links">
                 <a href="#about">About</a>
                 <a href="#experience">Experience</a>
                 <a href="#education">Education</a>
@@ -36,7 +41,7 @@
     <header class="hero">
         <div class="container">
             <h1 class="hero-name">Dr. Jason Drury</h1>
-            <h2 class="subtitle">Senior Consultant &middot; Data *  &middot; Astrophysicist</h2>
+            <h2 class="subtitle">Senior Consultant &middot; <span class="role-phrase">Data <span id="rotating-role" class="rotating-role" aria-live="polite">Engineer</span></span> &middot; Astrophysicist</h2>
             <!-- My superpower is translating business requirements into technical reality.
             I am a... Data Engineer, Data Analyst, Data Scientist, Tech BA -->
             <p class="tagline">Over a decade delivering end-to-end data pipelines, cloud analytics, and machine learning
